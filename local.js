@@ -32,7 +32,7 @@ navigator.storage?.persist?.().catch(()=>{});
 // Bản mới tải xong thì tự mở lại trang, trừ khi đang ghi hoặc đang mở bảng nhập
 let reg=null;const sw=navigator.serviceWorker;
 if(sw){let had=!!sw.controller;
- const swap=()=>{const s=document.getElementById('shade');busy||s&&!s.hidden?setTimeout(swap,1500):location.reload()};
+ const swap=()=>{const s=document.getElementById('shade');busy||window.HoBusy||s&&!s.hidden?setTimeout(swap,1500):location.reload()};
  sw.addEventListener('controllerchange',()=>{if(had)swap();had=true});
  addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r},e=>console.error(e)));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg?.update().catch(()=>{})})}
