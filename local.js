@@ -12,7 +12,7 @@ const snap=p=>({id:p.split('/').pop(),exists:store.has(p),data:()=>store.has(p)?
 const list=c=>{const n=c.split('/').length+1,docs=[...store.keys()].filter(k=>k.startsWith(c+'/')&&k.split('/').length===n).sort().map(snap);return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}}};
 const fire=c=>subs.forEach(s=>{if(!c||s.c===c)s.f(list(s.c))});
 const mark=()=>{try{const n=+localStorage.getItem('ho-changes')||0;localStorage.setItem('ho-changes',n+1)}catch{}};
-const put=async(p,v)=>{await ready();await tx('readwrite',s=>v===undefined?s.delete(p):s.put(v,p));v===undefined?store.delete(p):store.set(p,v);mark();fire(p.split('/').slice(0,-1).join('/'))};
+let busy=0;const put=async(p,v)=>{busy++;try{await put1(p,v)}finally{busy--}},put1=async(p,v)=>{await ready();await tx('readwrite',s=>v===undefined?s.delete(p):s.put(v,p));v===undefined?store.delete(p):store.set(p,v);mark();fire(p.split('/').slice(0,-1).join('/'))};
 let n=0;const id=()=>Date.now().toString(36)+(n++).toString(36)+Math.random().toString(36).slice(2,8);
 const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>{await ready();return snap(p)},set:v=>put(p,copy(v)),delete:()=>put(p),
  update:async v=>{await ready();if(!store.has(p))throw{code:'invalid_argument'};return put(p,merge(store.get(p),copy(v)))},collection:c=>col(p+'/'+c)});
@@ -29,5 +29,13 @@ window.LocalBook={
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.LocalBook.reload().catch(()=>{})});
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.error(e)));
+// Bản mới tải xong thì tự mở lại trang, trừ khi đang ghi hoặc đang mở bảng nhập
+let reg=null;const sw=navigator.serviceWorker;
+if(sw){let had=!!sw.controller;
+ const swap=()=>{const s=document.getElementById('shade');busy||s&&!s.hidden?setTimeout(swap,1500):location.reload()};
+ sw.addEventListener('controllerchange',()=>{if(had)swap();had=true});
+ addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r},e=>console.error(e)));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg?.update().catch(()=>{})})}
+// Trả về 'moi' (đang tải bản mới), 'du' (đã mới nhất) hoặc 'loi'
+window.LocalBook.update=async()=>{try{if(!reg)return'loi';await reg.update();return reg.installing||reg.waiting?'moi':'du'}catch{return'loi'}};
 })();
