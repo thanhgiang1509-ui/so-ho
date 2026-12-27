@@ -12,9 +12,9 @@ return{
  month(o){const rows=Math.ceil(o.people.length/2),top=400,h=top+110+rows*74+150;return make(h,(c,t)=>{
   head(c,t,top,o.day,o.title);t(`Đóng ${o.range}, mỗi người ${o.due}`,P,202,32,400,'#a8e0dc');
   t(`Lấy họ, mỗi người nhận ${o.share}`,P,280,32,400,'#a8e0dc');t(o.winners||'Chưa bốc thăm',P,340,46,700,'#ff9a6b');
-  t(`Đã đóng ${o.paid}/${o.people.length} người`,P,top+72,40,700);
+  t(`Đã đóng ${o.paid}/${o.payers} người`,P,top+72,40,700);
   o.people.forEach((p,i)=>{const x=P+Math.floor(i/rows)*(W/2-20),y=top+140+(i%rows)*74,ok=p.state==='du';
-   c.beginPath();c.arc(x+22,y-12,22,0,7);c.fillStyle=ok?'#0e5a61':'#fff';c.fill();c.lineWidth=4;c.strokeStyle=ok?'#0e5a61':p.state==='thieu'?'#c23a13':'#9db0b2';c.stroke();
+   c.beginPath();c.arc(x+22,y-12,22,0,7);c.fillStyle=ok?'#0e5a61':p.state==='nhan'?'#ff9a6b':'#fff';c.fill();c.lineWidth=4;c.strokeStyle=ok?'#0e5a61':p.state==='nhan'?'#ff9a6b':p.state==='thieu'?'#c23a13':'#9db0b2';c.stroke();
    if(ok){c.beginPath();c.moveTo(x+12,y-12);c.lineTo(x+19,y-4);c.lineTo(x+33,y-21);c.strokeStyle='#fff';c.lineWidth=5;c.lineCap=c.lineJoin='round';c.stroke()}
    t(`${i+1}. ${p.name}${p.state==='thieu'?' (thiếu)':''}`,x+60,y,31,ok?600:400,ok?'#10282b':'#54696c','left',W/2-P-70)});
   t(`Quỹ còn ${o.fund}`,P,h-54,34,700);t(`Cập nhật ${o.at}`,W-P,h-54,28,400,'#54696c','right',420)})},
