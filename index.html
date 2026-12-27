@@ -96,7 +96,7 @@ const Calc={
  winners:(day,k)=>(day.draw?.order||[]).slice((k-1)*2,k*2),
  monthOf(day,id){const i=(day.draw?.order||[]).indexOf(id);return i<0?0:Math.floor(i/2)+1},
  // Người lấy họ tháng đó: du = đóng đủ; quy = chỉ đóng quỹ; tru = không đóng, trừ quỹ vào tiền nhận; mien = miễn cả hai
- mode:day=>day.winMode||(day.winPays===false?'quy':'du'),
+ mode:day=>day.winMode||(day.winPays===false?'quy':'tru'),
  ho:(day,id,k)=>Calc.mode(day)!=='du'&&Calc.winners(day,k).includes(id)?0:day.amount,
  due:(day,id,k)=>['tru','mien'].includes(Calc.mode(day))&&Calc.winners(day,k).includes(id)?0:Calc.ho(day,id,k)+(day.fund||0),
  share:(day,n)=>(Calc.mode(day)==='du'?n:n-2)*day.amount/2-(Calc.mode(day)==='tru'?day.fund||0:0),
