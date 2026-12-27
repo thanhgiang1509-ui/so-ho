@@ -1,5 +1,5 @@
 // Mỗi file được đối chiếu mã băm trước khi dùng, để không lẫn bản cũ và bản mới
-const V='so-ho-28af82897f',F={
+const V='so-ho-dbcba7309d',F={
  "be-vietnam-pro-latin-400-normal.woff2": "cefd95a324be2eaf3e23aff008a33cb029872f266d785204fd2f2eaac2abb0d3",
  "be-vietnam-pro-latin-600-normal.woff2": "136998431df364d059b40ec4ed821fd193437096011f88c8676b5a27274a34ed",
  "be-vietnam-pro-latin-700-normal.woff2": "6ed20761ae0472f8f1ce186f64739c41787db04c881d5ba0530027dc4eddf4b6",
@@ -9,7 +9,7 @@ const V='so-ho-28af82897f',F={
  "icon-180.png": "55e7f84b81e25d7579fde73b2414b987994a12b76593c65ca61e712ac132c641",
  "icon-192.png": "def54e916c4d5a8239f1ccba3e5caf1392452544634143ce4f330aaaa77bc312",
  "icon-512.png": "eb52821da0e465b28af1b82a94a7328554568533d4010b7fb9e0c04a2872b4d8",
- "index.html": "d87f11a3214778d77ceffc05be2af8aec80a7b3a1b21342ee136b23bc3c671bd",
+ "index.html": "7cd4c20021bd3003ccb271edfa231dd147540cff8a21cabbc489cb727752a0a6",
  "local.js": "4425a32f08cf6d1b7c66f0f0ccb8056e5e63db541c33d2cef208b27646ec5aa6",
  "manifest.json": "d981853551217e6103bb47acfc917ab1f011d70c7f57ec0b32b76ec911919b95",
  "pic.js": "4883d2147dcce3e0a3e3aa86340455e6fbb55b7fa9a18c92751ea1a89a8998cd"
