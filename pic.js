@@ -18,6 +18,12 @@ return{
    if(ok){c.beginPath();c.moveTo(x+12,y-12);c.lineTo(x+19,y-4);c.lineTo(x+33,y-21);c.strokeStyle='#fff';c.lineWidth=5;c.lineCap=c.lineJoin='round';c.stroke()}
    t(`${i+1}. ${p.name}${p.state==='thieu'?' (thiếu)':''}`,x+60,y,31,ok?600:400,ok?'#10282b':'#54696c','left',W/2-P-70)});
   t(`Quỹ còn ${o.fund}`,P,h-54,34,700);t(`Cập nhật ${o.at}`,W-P,h-54,28,400,'#54696c','right',420)})},
+ // o:{day,title,wait,rows:[[tên,số,dấu]],close,at}
+ fund(o){const top=200,H=88,y0=top+30+o.rows.length*H,h=y0+190+(o.wait?64:0)+80;return make(h,(c,t)=>{head(c,t,top,o.day,o.title);
+  o.rows.forEach(([a,v,s],i)=>{const y=top+30+i*H;if(i%2){c.fillStyle='#e8f2f2';c.fillRect(0,y,W,H)}
+   t(a,P,y+56,33,400,'#10282b','left',640);t(v,W-P,y+56,36,600,s>0?'#0e5a61':s<0?'#c23a13':'#10282b','right',310)});
+  c.fillStyle='#0a464c';c.fillRect(0,y0+20,W,140);t('Quỹ còn',P,y0+106,38,600,'#a8e0dc');t(o.close,W-P,y0+110,58,700,'#fff','right',680);
+  if(o.wait)t('Mới là tạm tính: '+o.wait,P,y0+214,29,600,'#c23a13');t(`Cập nhật ${o.at}`,P,h-36,28,400,'#54696c')})},
  // o:{day,rows:[{month,names,done}],at}
  plan(o){const top=200,h=top+40+o.rows.length*92+90;return make(h,(c,t)=>{head(c,t,top,o.day,'Lịch lấy họ');
   o.rows.forEach((r,i)=>{const y=top+30+i*92;if(i%2){c.fillStyle='#e8f2f2';c.fillRect(0,y,W,92)}
